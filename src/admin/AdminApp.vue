@@ -27,6 +27,7 @@ const Experience = lazy(() => import('./Experience.vue'))
 const MemoEdit = lazy(() => import('./MemoEdit.vue'))
 const MemoList = lazy(() => import('./MemoList.vue'))
 const MemoView = lazy(() => import('./MemoView.vue'))
+const PassRate = lazy(() => import('./PassRate.vue'))
 const MonthCalendar = lazy(() => import('./MonthCalendar.vue'))
 const SelectionEdit = lazy(() => import('./SelectionEdit.vue'))
 const SelectionView = lazy(() => import('./SelectionView.vue'))
@@ -81,8 +82,8 @@ watch(
 const pwSkipped = ref(false)
 const askPassword = computed(() => auth.me && !auth.me.hasPassword && !pwSkipped.value && !auth.needLogin)
 
-// 选考的页面属于「公司」这个标签，面试经验属于「备忘」
-const tab = computed(() => ({ s: 'c', x: 'm' })[route.parts[0]] ?? route.parts[0] ?? 'home')
+// 选考的页面属于「公司」这个标签，面试经验、通过率属于「备忘」
+const tab = computed(() => ({ s: 'c', x: 'm', r: 'm' })[route.parts[0]] ?? route.parts[0] ?? 'home')
 // 详情、编辑页的上一级：编辑 → 详情；选考详情 → 它所属的公司；其他详情 / 新增 → 列表
 const parent = computed(() => {
   const [section, id, action] = route.parts
@@ -112,6 +113,7 @@ const page = computed(() => {
   if (!section) return { is: Agenda }
   if (section === 'cal') return { is: MonthCalendar }
   if (section === 'x') return { is: Experience }
+  if (section === 'r') return { is: PassRate }
   if (section === 'm') {
     if (!id) return { is: MemoList }
     if (id === 'new' || action === 'edit') return { is: MemoEdit, props: { id: id === 'new' ? '' : id } }

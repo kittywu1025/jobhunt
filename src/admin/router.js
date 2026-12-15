@@ -1,5 +1,5 @@
 // 极简 hash 路由。用 history.state 记住当前页在应用内的位置，浏览器前进、后退时也能正确返回。
-//   #/ 待办   #/cal 日历   #/c 公司   #/m 备忘   #/x 面试经验   #/s/<id> 选考详情
+//   #/ 待办   #/cal 日历   #/c 公司   #/m 备忘   #/x 面试经验   #/r 通过率   #/s/<id> 选考详情
 import { onUnmounted, reactive } from 'vue'
 import { auth } from './api'
 

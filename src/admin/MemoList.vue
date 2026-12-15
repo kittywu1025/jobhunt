@@ -11,10 +11,11 @@ const plain = (body) => body.replace(/^\s*(#+|[-*]( \[[ x]\])?|\d+\.|>)\s*/gm, '
 <template>
   <div class="toolbar">
     <button type="button" class="a-btn a-btn--solid" @click="go('/m/new')">＋ 新备忘</button>
-    <!-- 面试经验：各场面试的复盘汇总 -->
+    <!-- 面试经验：各场面试的复盘汇总；通过率：各环节过了几成 -->
     <div class="seg">
       <button type="button" :aria-pressed="true">我的备忘</button>
       <button type="button" :aria-pressed="false" @click="go('/x')">面试经验</button>
+      <button type="button" :aria-pressed="false" @click="go('/r')">通过率</button>
     </div>
   </div>
   <p v-if="!memos.length" class="state">可以放 ES 模板、自我 PR、常用回答等</p>

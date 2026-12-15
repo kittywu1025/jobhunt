@@ -28,6 +28,7 @@ const titleOf = (key) => reviewSections.find((s) => s.key === key).title
     <div class="seg">
       <button type="button" :aria-pressed="false" @click="go('/m')">我的备忘</button>
       <button type="button" :aria-pressed="true">面试经验</button>
+      <button type="button" :aria-pressed="false" @click="go('/r')">通过率</button>
     </div>
   </div>
 
